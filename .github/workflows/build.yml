@@ -17,11 +17,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Siapkan Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Instal Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Instal Android 35
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Siapkan Gradle
         uses: gradle/actions/setup-gradle@v4
